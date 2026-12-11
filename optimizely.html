@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Shah Habibul Imran's engineering case studies at Optimizely, covering architecture, production reliability, and security response.">
+  <title>Optimizely Case Studies | Shah Habibul Imran</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --background: #faf8ff;
+      --surface: #fff;
+      --text: #211b2b;
+      --muted: #514861;
+      --accent: #6328a0;
+      --line: #dfd7eb;
+      font: 16px/1.65 system-ui, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #18151e;
+        --surface: #221c2b;
+        --text: #f5effa;
+        --muted: #d2c5de;
+        --accent: #d8b0ff;
+        --line: #483750;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--background); color: var(--text); }
+    main { max-width: 50rem; margin: auto; padding: 2rem 1rem 4rem; }
+    header { margin: 2rem 0; }
+    h1, h2 { line-height: 1.2; }
+    h1 { margin: 0.4rem 0 1rem; font-size: clamp(2rem, 6vw, 3.4rem); }
+    h2 { margin: 0 0 0.75rem; font-size: clamp(1.4rem, 4vw, 2rem); }
+    p { margin: 0.75rem 0; }
+    a { color: var(--accent); text-underline-offset: 0.18em; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 0.2rem; }
+    .meta, .intro { color: var(--muted); }
+    nav ul { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; padding: 0; list-style: none; }
+    article {
+      margin-top: 1rem;
+      padding: clamp(1rem, 4vw, 2rem);
+      border: 1px solid var(--line);
+      border-radius: 0.8rem;
+      background: var(--surface);
+    }
+    article strong { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="./index.html#experience">← Back to experience</a>
+    <header>
+      <p class="meta">Optimizely · Software Engineer II · June 2025–Present</p>
+      <h1>Engineering work at Optimizely</h1>
+      <p class="intro">I build and operate backend services for enterprise feature flagging and experimentation. These projects show how I make design decisions, work across teams, and carry changes through to production.</p>
+    </header>
+    <nav aria-label="Case studies">
+      <ul>
+        <li><a href="#notifications">Notification architecture</a></li>
+        <li><a href="#change-history">Change-history reliability</a></li>
+        <li><a href="#security">Security response</a></li>
+        <li><a href="#experiment-planning">Experiment planning</a></li>
+      </ul>
+    </nav>
+
+    <article id="notifications">
+      <h2>Designing an in-product notification platform</h2>
+      <p>Product updates reached users through email and Slack. An in-product inbox needed a way to record what users had received and respect their notification preferences.</p>
+      <p>I led discovery, wrote the technical proposal, and designed the service boundaries, APIs, and data model. I evaluated the event and worker flows with engineers from other teams. The final architecture used a dedicated service and removed some of the proposed pub/sub and worker components, so the team would have fewer moving parts to build and operate.</p>
+      <p><strong>Outcome.</strong> I incorporated cross-team review feedback and finalized the design. The work moved into an implementation epic with the core architecture, data model, and API responsibilities defined.</p>
+    </article>
+
+    <article id="change-history">
+      <h2>Making the change-history service faster and more reliable</h2>
+      <p>Enterprise users rely on change history to see what changed and who changed it. As the service's day-to-day owner, I worked on its features, diagnosed production failures, and handled escalations.</p>
+      <p>One workflow spent up to nine minutes in a database query. I rewrote the query using common table expressions and changed how it prioritized tables. I also made Kubernetes readiness checks account for database availability and added retries for transient database connection failures.</p>
+      <p><strong>Outcome.</strong> The query dropped from <strong>9 minutes to 3 seconds</strong>. The readiness changes helped prevent traffic from reaching pods that could not reach the database.</p>
+    </article>
+
+    <article id="security">
+      <h2>From incident response to a seven-service rollout</h2>
+      <p>I joined a cross-product security response and worked with security engineers, SREs, and product teams to assess customer impact and prioritize fixes. We sequenced remediation around peak traffic to reduce disruption for enterprise customers.</p>
+      <p>After the initial response, I continued auditing related services and helped strengthen authentication at the service level. I implemented additional token verification in a shared authorization library and coordinated its rollout across services.</p>
+      <p><strong>Outcome.</strong> The shared authentication change reached <strong>seven services</strong>, giving those services an additional verification layer.</p>
+    </article>
+
+    <article id="experiment-planning">
+      <h2>Shipping hypotheses and test plans</h2>
+      <p>Experiment teams needed one place to capture what they were testing and how they planned to evaluate it. I took the backend work from implementation through release.</p>
+      <p>The change spanned API fields, cloud file uploads, search indexing, and integrations. I added a cleanup job for files that were uploaded but never attached to a saved experiment, since an upload and an experiment save could succeed or fail independently.</p>
+      <p><strong>Outcome.</strong> The feature launched on schedule. Users could record their hypothesis, attach a test plan, and find that information through search.</p>
+    </article>
+  </main>
+</body>
+</html>
